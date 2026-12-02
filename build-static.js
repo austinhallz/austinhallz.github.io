@@ -111,9 +111,12 @@ for (const f of fs.readdirSync(path.join(DIST, 'js'))) {
 }
 
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
-fs.writeFileSync(path.join(DIST, 'CNAME'), 'cougargeosports.is-a.dev\n');
+// Only write CNAME when you actually own the domain and its DNS points here.
+if (process.env.CUSTOM_DOMAIN) {
+  fs.writeFileSync(path.join(DIST, 'CNAME'), process.env.CUSTOM_DOMAIN + '\n');
+}
 
 console.log('built dist/');
 console.log('  pages:', pages.join(', '));
 console.log('  js/data.js:', (dataBytes / 1024).toFixed(1) + ' kB');
-console.log('  CNAME: cougargeosports.is-a.dev');
+console.log('  CNAME:', process.env.CUSTOM_DOMAIN || '(none — set CUSTOM_DOMAIN to add one)');
