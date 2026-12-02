@@ -16,7 +16,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Football',
     prompt:
-      "LaVell Edwards' 1984 Cougars finished 13–0 and claimed the national championship by beating Michigan in the Holiday Bowl. Where was that game played?",
+      "BYU finished 13–0 and claimed the 1984 national championship by beating Michigan 24–17 in a December bowl game. Which city was it played in?",
     place: 'San Diego, California',
     lat: 32.7157,
     lng: -117.1611,
@@ -30,7 +30,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Football',
     prompt:
-      "Jim McMahon's 41-yard Hail Mary to Clay Brown as time expired capped a 46–45 comeback over SMU in the 1980 Holiday Bowl. Which city hosted the 'Miracle Bowl'?",
+      "Jim McMahon's 41-yard Hail Mary to Clay Brown as time expired capped a 46–45 comeback over SMU in a 1980 bowl game. Which city hosted it?",
     place: 'San Diego, California',
     lat: 32.7157,
     lng: -117.1611,
@@ -44,7 +44,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Football',
     prompt:
-      "BYU opened the 1984 national-title season by stunning No. 3 Pitt 20–14 at Pitt Stadium. Which city was that?",
+      "BYU opened the 1984 national-title season with a 20–14 upset at a campus in the Steel City. Which city?",
     place: 'Pittsburgh, Pennsylvania',
     lat: 40.4406,
     lng: -79.9959,
@@ -86,7 +86,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Football',
     prompt:
-      "BYU capped a 14–1 season by beating Kansas State 19–15 in the 1997 Cotton Bowl Classic. Which city hosted it?",
+      "BYU closed a 14–1 season by beating Kansas State 19–15 on New Year's Day. Which city hosted that bowl?",
     place: 'Dallas, Texas',
     lat: 32.7767,
     lng: -96.797,
@@ -100,7 +100,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Football',
     prompt:
-      "In the 2009 season opener, BYU upset No. 3 Oklahoma 14–13 at Cowboys Stadium. Which city?",
+      "In the 2009 season opener, No. 20 BYU upset No. 3 Oklahoma 14–13 at a neutral site. Which city hosted it?",
     place: 'Arlington, Texas',
     lat: 32.7357,
     lng: -97.1081,
@@ -114,7 +114,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Football',
     prompt:
-      "BYU blasted Oregon 38–8 in the 2006 Las Vegas Bowl, the program's first bowl win in a decade. Which city?",
+      "BYU blasted Oregon 38–8 in a December 2006 bowl game — its first bowl win in a decade. Which city?",
     place: 'Las Vegas, Nevada',
     lat: 36.1699,
     lng: -115.1398,
@@ -128,7 +128,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Football',
     prompt:
-      "In December 2024, BYU closed an 11–2 season by beating Colorado 36–14 in the Alamo Bowl. Which city?",
+      "In December 2024, BYU closed an 11–2 season by beating Colorado 36–14 in a bowl game. Which city?",
     place: 'San Antonio, Texas',
     lat: 29.4241,
     lng: -98.4936,
@@ -170,7 +170,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Football',
     prompt:
-      "Taysom Hill, the do-everything quarterback who later starred for the Saints, was born in which southeastern Idaho city?",
+      "Taysom Hill, the do-everything quarterback who later starred for the Saints, was born in this city on the Snake River plain.",
     place: 'Pocatello, Idaho',
     lat: 42.8713,
     lng: -112.4455,
@@ -184,7 +184,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Football',
     prompt:
-      "Steve Young, the Hall of Fame quarterback and great-great-great-grandson of Brigham Young, was born in this Utah city before his family moved to Connecticut.",
+      "Steve Young, the Hall of Fame quarterback and great-great-great-grandson of Brigham Young, was born in this city before his family moved to Connecticut.",
     place: 'Salt Lake City, Utah',
     lat: 40.7608,
     lng: -111.891,
@@ -198,7 +198,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Football',
     prompt:
-      "BYU's first-ever bowl appearance was the 1974 Fiesta Bowl — a 16–6 loss to Oklahoma State at Sun Devil Stadium. Which city?",
+      "BYU's first-ever bowl appearance was a 16–6 loss to Oklahoma State on New Year's Day 1974 at Sun Devil Stadium. Which city?",
     place: 'Tempe, Arizona',
     lat: 33.4255,
     lng: -111.94,
@@ -212,7 +212,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Football',
     prompt:
-      "BYU's 2014 bowl trip to face Memphis ended in a 55–48 double-overtime loss and a midfield brawl. Which Florida city hosted it?",
+      "BYU's 2014 bowl trip to face Memphis ended in a 55–48 double-overtime loss and a midfield brawl. Which city hosted it?",
     place: 'Miami, Florida',
     lat: 25.7617,
     lng: -80.1918,
@@ -242,7 +242,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Basketball',
     prompt:
-      "Two days after 'Danny's Dash,' BYU's only Elite Eight run ended 74–60 against Ralph Sampson and Virginia — in the same building, in this city.",
+      "Two days after beating Notre Dame, BYU's only Elite Eight run ended 74–60 against Ralph Sampson and Virginia at The Omni. Which city?",
     place: 'Atlanta, Georgia',
     lat: 33.749,
     lng: -84.388,
@@ -298,7 +298,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Basketball',
     prompt:
-      "In February 2020, BYU handed No. 2 Gonzaga its first conference loss of the season, 91–78, in front of a sold-out home crowd. Which city?",
+      "In February 2020, BYU handed No. 2 Gonzaga its first conference loss of the season, 91–78, in front of a sold-out crowd.",
     place: 'Provo, Utah',
     lat: 40.2338,
     lng: -111.6585,
@@ -312,7 +312,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Basketball',
     prompt:
-      "In February 2024, BYU ended No. 7 Kansas' 19-game home winning streak 76–68. Which Kansas city hosted it?",
+      "In February 2024, BYU ended No. 7 Kansas' 19-game home winning streak 76–68 at Allen Fieldhouse. Which city?",
     place: 'Lawrence, Kansas',
     lat: 38.9717,
     lng: -95.2353,
@@ -340,7 +340,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Basketball',
     prompt:
-      "Jimmer Fredette — 'Jimmermania' himself — was born in this upstate New York town at the southern edge of the Adirondacks.",
+      "Jimmer Fredette — 'Jimmermania' himself — was born in this town at the southern edge of the Adirondacks.",
     place: 'Glens Falls, New York',
     lat: 43.3095,
     lng: -73.644,
@@ -354,7 +354,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Basketball',
     prompt:
-      "Fred Warner, the All-Pro linebacker who played at BYU, was born in this Southern California city in San Diego County.",
+      "Fred Warner, the All-Pro linebacker, was born in this city in the coastal hills between Los Angeles and San Diego.",
     place: 'San Marcos, California',
     lat: 33.1434,
     lng: -117.1661,
@@ -384,7 +384,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Other sports',
     prompt:
-      "BYU rugby won the 2013 Varsity Cup final 27–24 over Cal on its home pitch, South Field. Which city?",
+      "Jonny Linehan's kick with no time left gave BYU rugby a 27–24 win over Cal in the 2013 Varsity Cup final. Which city?",
     place: 'Provo, Utah',
     lat: 40.2338,
     lng: -111.6585,
@@ -398,7 +398,7 @@ const QUESTIONS = [
     kind: 'culture',
     cat: 'Campus',
     prompt:
-      "BYU–Hawaii's campus sits in this small town on Oahu's North Shore, next to the Polynesian Cultural Center.",
+      "The smallest of BYU's three campuses sits beside the Polynesian Cultural Center, in a town on the North Shore of an island in the middle of the Pacific.",
     place: 'Laie, Hawaii',
     lat: 21.6431,
     lng: -157.9219,
@@ -428,7 +428,7 @@ const QUESTIONS = [
     kind: 'culture',
     cat: 'Campus',
     prompt:
-      "Brigham Young Academy was founded in 1875 when Brigham Young bought the Lewis Building in this Utah city. Where?",
+      "Brigham Young bought the Lewis Building in this city in 1875 and opened an academy there. Which city?",
     place: 'Provo, Utah',
     lat: 40.2338,
     lng: -111.6585,
@@ -442,7 +442,7 @@ const QUESTIONS = [
     kind: 'culture',
     cat: 'Campus',
     prompt:
-      "Brigham Young, the church leader who founded the school that became BYU, was born in this southern Vermont town.",
+      "Brigham Young, the church leader who founded the school that became BYU, was born in this New England town in 1801.",
     place: 'Whitingham, Vermont',
     lat: 42.7887,
     lng: -72.8681,
@@ -470,7 +470,7 @@ const QUESTIONS = [
     kind: 'culture',
     cat: 'Campus',
     prompt:
-      "BYU's Jerusalem Center, dedicated in 1989, overlooks the Old City from this ridge. Where is it?",
+      "An eight-level limestone building dedicated in 1989 still houses BYU study-abroad students on a ridge overlooking the Old City.",
     place: 'Jerusalem',
     lat: 31.7683,
     lng: 35.2137,
@@ -484,7 +484,7 @@ const QUESTIONS = [
     kind: 'culture',
     cat: 'Campus',
     prompt:
-      "BYU's London study-abroad centre occupies two Victorian mansions on Palace Court in this city's Kensington district.",
+      "BYU's study-abroad centre occupies two Victorian mansions on Palace Court, in this city's Kensington district.",
     place: 'London, England',
     lat: 51.5074,
     lng: -0.1278,
@@ -498,7 +498,7 @@ const QUESTIONS = [
     kind: 'culture',
     cat: 'Campus',
     prompt:
-      "BYU–Idaho, the former Ricks College, is in this eastern Idaho city at the foot of the Tetons' western approaches.",
+      "The former Ricks College, now a BYU campus, sits in this city at the western foot of the Tetons.",
     place: 'Rexburg, Idaho',
     lat: 43.8261,
     lng: -111.7897,
@@ -514,7 +514,7 @@ const QUESTIONS = [
     kind: 'culture',
     cat: 'Culture',
     prompt:
-      "Ken Jennings, the Jeopardy! record-holder and now host, graduated from BYU. He was born in this Seattle suburb.",
+      "Ken Jennings, the Jeopardy! record-holder and now host, was born in this city on Puget Sound where the ferries leave for Kingston.",
     place: 'Edmonds, Washington',
     lat: 47.8107,
     lng: -122.3774,
@@ -528,7 +528,7 @@ const QUESTIONS = [
     kind: 'culture',
     cat: 'Culture',
     prompt:
-      "Brandon Sanderson, the fantasy author who finished Robert Jordan's Wheel of Time, took his BA and MA at BYU. He was born in this Nebraska city.",
+      "Brandon Sanderson, the fantasy author who finished Robert Jordan's Wheel of Time, was born in this city that is home to the Cornhuskers.",
     place: 'Lincoln, Nebraska',
     lat: 40.8136,
     lng: -96.7026,
@@ -542,7 +542,7 @@ const QUESTIONS = [
     kind: 'culture',
     cat: 'Culture',
     prompt:
-      "Stephenie Meyer wrote Twilight after graduating from BYU with an English degree. She was born in this Connecticut capital.",
+      "Stephenie Meyer wrote Twilight after graduating from BYU. She was born in this New England capital city.",
     place: 'Hartford, Connecticut',
     lat: 41.7658,
     lng: -72.6734,
@@ -556,7 +556,7 @@ const QUESTIONS = [
     kind: 'culture',
     cat: 'Culture',
     prompt:
-      "Orson Scott Card, who wrote Ender's Game, studied at BYU. He was born in this Washington city on the Columbia River.",
+      "Orson Scott Card, who wrote Ender's Game, was born in this city on the Columbia River that grew up around the Hanford nuclear site.",
     place: 'Richland, Washington',
     lat: 46.2857,
     lng: -119.2845,
@@ -570,7 +570,7 @@ const QUESTIONS = [
     kind: 'culture',
     cat: 'Culture',
     prompt:
-      "Mitt Romney, BYU class of 1971 and former Massachusetts governor, was born in this Michigan city.",
+      "Mitt Romney, BYU class of 1971, was born in this city that gave the world Motown.",
     place: 'Detroit, Michigan',
     lat: 42.3314,
     lng: -83.0458,
@@ -584,7 +584,7 @@ const QUESTIONS = [
     kind: 'culture',
     cat: 'Culture',
     prompt:
-      "Jon Heder — Napoleon Dynamite himself — studied animation at BYU. He was born in this northern Colorado city.",
+      "Jon Heder — Napoleon Dynamite himself — was born in this city at the foot of the Front Range, home to the Rams.",
     place: 'Fort Collins, Colorado',
     lat: 40.5853,
     lng: -105.0844,
@@ -598,7 +598,7 @@ const QUESTIONS = [
     kind: 'culture',
     cat: 'Culture',
     prompt:
-      "Lindsey Stirling, the violinist and BYU graduate, was born in this Orange County city.",
+      "Lindsey Stirling, the violinist and BYU graduate, was born in this city that shares its name with the hot desert wind that blows through mountain passes toward the coast.",
     place: 'Santa Ana, California',
     lat: 33.7455,
     lng: -117.8677,
@@ -612,7 +612,7 @@ const QUESTIONS = [
     kind: 'culture',
     cat: 'Culture',
     prompt:
-      "LaVell Edwards, BYU's winningest football coach, was born in this Utah Valley city just north of Provo.",
+      "LaVell Edwards was born and raised a few miles north of the campus he later made famous.",
     place: 'Orem, Utah',
     lat: 40.2969,
     lng: -111.6946,
@@ -626,7 +626,7 @@ const QUESTIONS = [
     kind: 'sports',
     cat: 'Football',
     prompt:
-      "Ty Detmer, BYU's 1990 Heisman winner, was born in this Central Texas city between Austin and San Antonio.",
+      "Ty Detmer, BYU's 1990 Heisman winner, was born in this city that is home to Texas State.",
     place: 'San Marcos, Texas',
     lat: 29.8833,
     lng: -97.9414,
@@ -634,7 +634,262 @@ const QUESTIONS = [
       "Detmer grew up in San Marcos and set 59 NCAA records at BYU, including 15,031 career passing yards — a mark that stood for 12 years.",
     src: 'https://en.wikipedia.org/wiki/Ty_Detmer',
     srcLabel: 'Ty Detmer'
+  },
+
+  // ──────────────────── 2026 expansion: bowls, brackets, birthplaces ────────────────────
+  {
+    id: 'q-liberty-01',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: "BYU closed a 12\u20132 season with a 28\u201310 loss to Louisville on New Year's Eve 2001 in this city on the Mississippi.",
+    place: 'Memphis, Tennessee',
+    lat: 35.1495,
+    lng: -90.049,
+    story: "BYU was 12\u20130 and in the BCS conversation before dropping its last two games. Louisville pulled away after halftime at the Liberty Bowl on New Year's Eve.",
+    src: 'https://en.wikipedia.org/wiki/2001_Liberty_Bowl',
+    srcLabel: '2001 Liberty Bowl'
+  },
+  {
+    id: 'q-hawaii-bowl-19',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: 'Hawaii beat BYU 38\u201334 on Christmas Eve 2019 in this Pacific city.',
+    place: 'Honolulu, Hawaii',
+    lat: 21.3069,
+    lng: -157.8583,
+    story: "Cole McDonald's 24-yard touchdown pass to Nick Mardner with 1:17 left decided it at Aloha Stadium on Christmas Eve.",
+    src: 'https://en.wikipedia.org/wiki/2019_Hawaii_Bowl',
+    srcLabel: '2019 Hawaii Bowl'
+  },
+  {
+    id: 'q-smu-24',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: 'In September 2024, BYU went on the road and beat SMU 18\u201315 in this city.',
+    place: 'Dallas, Texas',
+    lat: 32.7767,
+    lng: -96.797,
+    story: 'Will Ferrin kicked a 26-yard field goal with 1:58 left and the defense stopped SMU twice on fourth down late. It was the second win of an 11\u20132 season.',
+    src: 'https://en.wikipedia.org/wiki/2024_BYU_Cougars_football_team',
+    srcLabel: '2024 BYU football'
+  },
+  {
+    id: 'q-independence-21',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: 'No. 13 BYU finished a 10\u20133 season with a 31\u201328 bowl loss to UAB in this city on the Red River.',
+    place: 'Shreveport, Louisiana',
+    lat: 32.5252,
+    lng: -93.7502,
+    story: 'UAB scored 17 unanswered points in the fourth quarter to beat the 13th-ranked Cougars in the Independence Bowl.',
+    src: 'https://en.wikipedia.org/wiki/2021_Independence_Bowl',
+    srcLabel: '2021 Independence Bowl'
+  },
+  {
+    id: 'q-nm-bowl-10',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: 'BYU closed a 7\u20136 season with a 52\u201324 rout of UTEP in a December 2010 bowl game in this city on the Rio Grande.',
+    place: 'Albuquerque, New Mexico',
+    lat: 35.0844,
+    lng: -106.6504,
+    story: "BYU scored on four of its first five possessions and rolled to 52 points in Bronco Mendenhall's sixth season.",
+    src: 'https://en.wikipedia.org/wiki/2010_New_Mexico_Bowl',
+    srcLabel: '2010 New Mexico Bowl'
+  },
+  {
+    id: 'q-poinsettia-16',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: 'BYU held off Wyoming 24\u201321 in a rain-soaked December 2016 bowl game in this city.',
+    place: 'San Diego, California',
+    lat: 32.7157,
+    lng: -117.1611,
+    story: "It was Kalani Sitake's first bowl win as head coach, played in steady rain at what was then Qualcomm Stadium.",
+    src: 'https://en.wikipedia.org/wiki/2016_Poinsettia_Bowl',
+    srcLabel: '2016 Poinsettia Bowl'
+  },
+  {
+    id: 'q-vegas-07',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: 'BYU beat UCLA 17\u201316 in December 2007 when a Bruin field-goal attempt came up inches short.',
+    place: 'Las Vegas, Nevada',
+    lat: 36.1699,
+    lng: -115.1398,
+    story: "The Bruins drove inside the BYU 15 in the final minute, but the tying kick missed, giving the Cougars a second straight Las Vegas Bowl win.",
+    src: 'https://en.wikipedia.org/wiki/2007_Las_Vegas_Bowl',
+    srcLabel: '2007 Las Vegas Bowl'
+  },
+  {
+    id: 'q-providence-81',
+    kind: 'sports',
+    cat: 'Basketball',
+    prompt: 'In the 1981 NCAA first round, Danny Ainge outscored UCLA by himself in the first half. Which New England city was that game played in?',
+    place: 'Providence, Rhode Island',
+    lat: 41.824,
+    lng: -71.4128,
+    story: "Ainge, the national player of the year, lit up the Bruins before halftime \u2014 the opening act of BYU's only Elite Eight run.",
+    src: 'https://www.deseret.com/2006/12/31/19993747/photographer-was-on-the-scene-for-ainge-s-famed-drive/',
+    srcLabel: 'Deseret News'
+  },
+  {
+    id: 'q-denver-11',
+    kind: 'sports',
+    cat: 'Basketball',
+    prompt: "Jimmer Fredette's last NCAA tournament began with wins over Wofford and Gonzaga in this city at the foot of the Front Range.",
+    place: 'Denver, Colorado',
+    lat: 39.7392,
+    lng: -104.9903,
+    story: 'BYU won twice at the Pepsi Center to reach the Sweet 16 for the first time since 1981.',
+    src: 'https://byucougars.com/news/2011/03/17/cougars-down-terriers-to-advance',
+    srcLabel: 'BYU Athletics'
+  },
+  {
+    id: 'q-omaha-24',
+    kind: 'sports',
+    cat: 'Basketball',
+    prompt: "BYU's 2024 NCAA tournament ended with a 71\u201367 loss to 11-seed Duquesne in this city on the Missouri River.",
+    place: 'Omaha, Nebraska',
+    lat: 41.2565,
+    lng: -95.9345,
+    story: "Duquesne led almost wire to wire and ended Mark Pope's final season in Provo in the first round.",
+    src: 'https://en.wikipedia.org/wiki/2024_NCAA_Division_I_men%27s_basketball_tournament',
+    srcLabel: '2024 NCAA tournament'
+  },
+  {
+    id: 'q-denver-25',
+    kind: 'sports',
+    cat: 'Basketball',
+    prompt: 'In March 2025, BYU won its first NCAA tournament games since 2011, beating VCU and Wisconsin in this city.',
+    place: 'Denver, Colorado',
+    lat: 39.7392,
+    lng: -104.9903,
+    story: "The Cougars beat VCU 80\u201371, then Wisconsin 91\u201389, to reach the Sweet 16 in Kevin Young's first season.",
+    src: 'https://en.wikipedia.org/wiki/2025_NCAA_Division_I_men%27s_basketball_tournament',
+    srcLabel: '2025 NCAA tournament'
+  },
+  {
+    id: 'q-okc-10',
+    kind: 'sports',
+    cat: 'Basketball',
+    prompt: 'Jimmer Fredette and Michael Loyd combined for 63 points as BYU beat Florida in double overtime in the 2010 NCAA tournament. Which city?',
+    place: 'Oklahoma City, Oklahoma',
+    lat: 35.4676,
+    lng: -97.5164,
+    story: 'BYU won 99\u201392 in double overtime \u2014 its first NCAA tournament victory in 17 years.',
+    src: 'https://en.wikipedia.org/wiki/2010_NCAA_Division_I_men%27s_basketball_tournament',
+    srcLabel: '2010 NCAA tournament'
+  },
+  {
+    id: 'q-volleyball-99',
+    kind: 'sports',
+    cat: 'Other sports',
+    prompt: "BYU won its first NCAA men's volleyball title in 1999 at a campus gym in this city.",
+    place: 'Los Angeles, California',
+    lat: 34.0522,
+    lng: -118.2437,
+    story: "The Cougars beat Long Beach State to give coach Carl McGown the first of the program's three national titles.",
+    src: 'https://en.wikipedia.org/wiki/1999_NCAA_men%27s_volleyball_tournament',
+    srcLabel: '1999 NCAA volleyball'
+  },
+  {
+    id: 'q-xc-19',
+    kind: 'sports',
+    cat: 'Other sports',
+    prompt: "BYU's men won their first NCAA cross country championship in 2019 at this city's LaVern Gibson course.",
+    place: 'Terre Haute, Indiana',
+    lat: 39.4667,
+    lng: -87.4139,
+    story: "Conner Mantz finished third and the Cougars took their first men's team title; the women finished second the same afternoon.",
+    src: 'https://en.wikipedia.org/wiki/2019_NCAA_Division_I_Cross_Country_Championships',
+    srcLabel: '2019 NCAA cross country'
+  },
+  {
+    id: 'q-mcmahon-born',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: 'Jim McMahon, the quarterback behind the Miracle Bowl Hail Mary, was born in this city across the Hudson from Manhattan.',
+    place: 'Jersey City, New Jersey',
+    lat: 40.7178,
+    lng: -74.0431,
+    story: 'McMahon grew up in California but was born in New Jersey in 1959, and went on to throw for 4,571 yards at BYU and win a Super Bowl with the Bears.',
+    src: 'https://en.wikipedia.org/wiki/Jim_McMahon',
+    srcLabel: 'Jim McMahon'
+  },
+  {
+    id: 'q-reid-born',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: 'Andy Reid, who played at BYU and later won Super Bowls as a head coach, was born in this city.',
+    place: 'Los Angeles, California',
+    lat: 34.0522,
+    lng: -118.2437,
+    story: "Reid played on the offensive line in Provo in the late 1970s, then won three Super Bowls as Kansas City's head coach.",
+    src: 'https://en.wikipedia.org/wiki/Andy_Reid',
+    srcLabel: 'Andy Reid'
+  },
+  {
+    id: 'q-ansah-born',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: "Ezekiel 'Ziggy' Ansah, who walked on at BYU and became a top-five NFL draft pick, was born in this West African capital.",
+    place: 'Accra, Ghana',
+    lat: 5.6037,
+    lng: -0.187,
+    story: 'Ansah came to Provo from Ghana to run track, tried out for football as a junior, and went fifth overall to Detroit in 2013.',
+    src: 'https://en.wikipedia.org/wiki/Ezekiel_Ansah',
+    srcLabel: 'Ezekiel Ansah'
+  },
+  {
+    id: 'q-bradley-born',
+    kind: 'sports',
+    cat: 'Basketball',
+    prompt: "Shawn Bradley, BYU's 7-foot-6 center, was born at a US Army hospital in this town near Ramstein Air Base.",
+    place: 'Landstuhl, Germany',
+    lat: 49.4167,
+    lng: 7.5667,
+    story: 'Bradley averaged 5.2 blocks a game in his only season at BYU, then went second overall in the 1993 NBA draft.',
+    src: 'https://en.wikipedia.org/wiki/Shawn_Bradley',
+    srcLabel: 'Shawn Bradley'
+  },
+  {
+    id: 'q-cosic-born',
+    kind: 'sports',
+    cat: 'Basketball',
+    prompt: 'Kre\u0161imir \u0106osi\u0107, the 6-foot-11 center who became a Hall of Famer on both sides of the Atlantic, was born in this city on the Sava.',
+    place: 'Zagreb, Croatia',
+    lat: 45.815,
+    lng: 15.9819,
+    story: 'Cosic led BYU to three WAC titles, won Olympic gold with Yugoslavia, and was inducted into the Naismith Hall of Fame in 1996.',
+    src: 'https://en.wikipedia.org/wiki/Kre%C5%A1imir_%C4%86osi%C4%87',
+    srcLabel: 'Kresimir Cosic'
+  },
+  {
+    id: 'q-sikahema-born',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: "Vai Sikahema, BYU's punt-return star and later an NFL returner, was born in this Pacific kingdom's capital.",
+    place: "Nuku'alofa, Tonga",
+    lat: -21.1394,
+    lng: -175.2048,
+    story: 'Sikahema led the nation in punt returns at BYU, played eight NFL seasons, and later became a Philadelphia news anchor.',
+    src: 'https://en.wikipedia.org/wiki/Vai_Sikahema',
+    srcLabel: 'Vai Sikahema'
+  },
+  {
+    id: 'q-hawaii-01',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: "BYU's 12\u20130 start in 2001 ended with a 72\u201345 loss at Hawaii in this city.",
+    place: 'Honolulu, Hawaii',
+    lat: 21.3069,
+    lng: -157.8583,
+    story: 'BYU was 12\u20130 and chasing a BCS berth when Hawaii ran the Cougars out of Aloha Stadium in the regular-season finale.',
+    src: 'https://en.wikipedia.org/wiki/2001_BYU_Cougars_football_team',
+    srcLabel: '2001 BYU football'
   }
 ];
+
 
 module.exports = { QUESTIONS };
