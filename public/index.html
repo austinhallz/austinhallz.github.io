@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CougarGeoSports — the daily BYU geography game</title>
+<meta name="description" content="Five BYU trivia clues a day. Tap where it happened on the map. The closer your pin, the more points.">
+<meta name="theme-color" content="#050b14">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="CougarGeoSports — the daily BYU geography game">
+<meta property="og:description" content="Five BYU clues a day. Tap where it happened. The closer your pin, the more points.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=27">
+<link rel="stylesheet" href="/css/app.css?v=27">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="/">
+      <span class="logo-mark">CG</span>
+      <span class="logo-text"><span class="logo-word">Cougar<span>Geo</span></span><em class="logo-sub">Sports</em></span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link hide-sm" data-nav="/" href="/">Home</a>
+      <a class="nav-link hide-sm" data-nav="/results" href="/results">Results</a>
+      <a class="nav-link" data-nav="/stats" href="/stats">Stats</a>
+      <a class="nav-link hide-sm" data-nav="/archive" href="/archive">Archive</a>
+      <a class="nav-link hide-sm" data-nav="/how-it-works" href="/how-it-works">How it works</a>
+      <a class="nav-cta" href="/play" id="nav-play">Play</a>
+    </div>
+  </div>
+</nav>
+
+<main class="site-main">
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="chip" id="today-chip">Loading today's round…</span>
+        <h1>Tap where<br><em>it happened.</em></h1>
+        <p class="hero-sub">
+          Five BYU clues a day — national titles, Jimmer, Danny's Dash, the Jerusalem Center.
+          Read the clue, drop a pin, and find out how close you were. <strong>Same five questions for everyone.</strong>
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-lg" href="/play" id="hero-cta">Play today's round</a>
+          <a class="btn btn-lg btn-ghost" href="/how-it-works">How scoring works</a>
+        </div>
+        <div class="hero-meta">
+          <span><b id="q-count">5</b> questions</span>
+          <span><b>1,000</b> points max</span>
+          <span class="row" style="gap:7px">Today <span class="hero-dots" id="hero-dots" aria-hidden="true"></span></span>
+          <span>Streak <b id="streak-val">0</b></span>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-panel-top">
+          <span>Today's round</span>
+          <span id="panel-date">—</span>
+        </div>
+        <div id="hero-map"></div>
+        <div class="hero-panel-card">
+          <span class="eyebrow">Question 1 of 5</span>
+          <p id="panel-clue">Loading today's clue…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <h2>One map. Five clues.</h2>
+        <p>No multiple choice. No hints. Just what you know about BYU.</p>
+      </div>
+      <a class="btn btn-sm btn-ghost" href="/how-it-works">The rules</a>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Read the clue</h3>
+        <p>A moment from BYU football, basketball, campus history or Cougar culture. The clue never names the place — that's your job.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Drop your pin</h3>
+        <p>Zoom in, pan, tap the spot. Drag the map first if you're not sure — a tap is a guess.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>See the story</h3>
+        <p>Every reveal comes with the distance, the points and the actual story behind the clue.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <div>
+        <h2>What's in the deck</h2>
+        <p id="deck-count">A growing bank of verified BYU questions.</p>
+      </div>
+      <a class="btn btn-sm btn-ghost" href="/archive">Browse past rounds</a>
+    </div>
+    <div class="steps" id="cat-grid">
+      <div class="step">
+        <div class="step-num">66%</div>
+        <h3>Cougar sports</h3>
+        <p>Holiday Bowls, the 1984 title, Danny's Dash, Jimmermania, rugby and volleyball championships.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">34%</div>
+        <h3>Campus &amp; culture</h3>
+        <p>1875 Provo, the Jerusalem Center, the London Centre, and the Cougars who wrote the books you read.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">100%</div>
+        <h3>Sourced</h3>
+        <p>Every question links to the record behind it — box scores, athletics releases, university histories.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>CougarGeoSports — a BYU fan project. Not affiliated with Brigham Young University.</span>
+    <div class="footer-links">
+      <a href="/how-it-works">How it works</a>
+      <a href="/archive">Archive</a>
+      <a href="/stats">Stats</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/vendor/leaflet/leaflet.js?v=27"></script>
+<script src="/js/cg.js?v=27"></script>
+<script src="/js/home.js?v=27"></script>
+</body>
+</html>

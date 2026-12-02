@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works — CougarGeoSports</title>
+<meta name="theme-color" content="#050b14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css?v=27">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="/">
+      <span class="logo-mark">CG</span>
+      <span class="logo-text"><span class="logo-word">Cougar<span>Geo</span></span><em class="logo-sub">Sports</em></span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link hide-sm" data-nav="/" href="/">Home</a>
+      <a class="nav-link hide-sm" data-nav="/results" href="/results">Results</a>
+      <a class="nav-link" data-nav="/stats" href="/stats">Stats</a>
+      <a class="nav-link hide-sm" data-nav="/archive" href="/archive">Archive</a>
+      <a class="nav-link hide-sm" data-nav="/how-it-works" href="/how-it-works">How it works</a>
+      <a class="nav-cta" href="/play">Play</a>
+    </div>
+  </div>
+</nav>
+
+<main class="site-main">
+  <div class="wrap narrow prose">
+    <span class="eyebrow">The rules</span>
+    <h2 style="font-size:clamp(38px,6vw,58px);margin:10px 0 26px">How CougarGeoSports works</h2>
+
+    <h3>The basics</h3>
+    <ul>
+      <li>Five BYU questions every day, the same five for everybody.</li>
+      <li>Read the clue, then tap the map where you think it happened.</li>
+      <li>The closer your pin, the more points you get. One tap is your guess.</li>
+      <li>New round drops at midnight Mountain Time.</li>
+      <li>After each lock-in you get the place, the distance, and the story behind the clue.</li>
+    </ul>
+
+    <h3>How each tap is scored</h3>
+    <p>
+      Every question is worth up to <strong>100 points</strong> before the multiplier. Points depend
+      only on how far your pin landed from the actual spot — no partial credit for a right city
+      with a wrong venue.
+    </p>
+
+    <svg class="score-chart" id="curve" viewBox="0 0 620 230" preserveAspectRatio="none" aria-label="Points by distance"></svg>
+    <div class="dim" style="font-size:11px;text-align:right;margin:-8px 0 18px">miles from the answer</div>
+    <table class="tier-table">
+      <thead><tr><th>Distance</th><th>Points</th><th>Roughly</th></tr></thead>
+      <tbody id="score-table"></tbody>
+    </table>
+
+    <h3>Later questions are worth more</h3>
+    <p>
+      The stakes climb as the round goes on: <strong>×1, ×1, ×2, ×3, ×3</strong>. A perfect day is
+      100 + 100 + 200 + 300 + 300 = <strong>1,000 points</strong>.
+    </p>
+
+    <h3>The colours</h3>
+    <table class="tier-table">
+      <tbody>
+        <tr><td>🟩 <strong>90–100</strong></td><td>Nailed it</td></tr>
+        <tr><td>🟨 <strong>50–89</strong></td><td>Ballpark</td></tr>
+        <tr><td>🟥 <strong>1–49</strong></td><td>Wrong corner of the map</td></tr>
+        <tr><td>⬛ <strong>0</strong></td><td>Antipodal</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Streaks and stats</h3>
+    <p>
+      Your streak counts consecutive days you finished all five questions. Miss a day and it resets.
+      Replaying an old round from the archive is just for fun — it never counts toward the streak.
+      Everything is stored in this browser, so stats follow the device, not an account.
+    </p>
+
+    <h3>Where the questions come from</h3>
+    <p>
+      Every question in the deck is tied to a real, checkable record — a box score, a BYU Athletics
+      release, a university history, a newspaper archive. Each reveal links to its source. The bank
+      leans on the moments that made BYU recognizable: the 1984 national championship, Danny's Dash,
+      Jimmermania, the Holiday Bowls, the Jerusalem Center, the writers and athletes who came out of
+      Provo.
+    </p>
+    <p class="dim" style="font-size:13px">
+      Spotted something wrong, or have a question idea? The deck is versioned, and corrections are
+      welcome — facts beat folklore every time.
+    </p>
+
+    <h3>Credit where it's due</h3>
+    <p class="muted">
+      CougarGeoSports is a BYU-themed take on the daily map-quiz format popularised by
+      <a href="https://geosports.app" target="_blank" rel="noopener">GeoSports</a> and
+      <a href="https://maptap.io" target="_blank" rel="noopener">MapTap</a>. It is an independent
+      fan project and is not affiliated with Brigham Young University.
+    </p>
+
+    <div class="row" style="margin-top:30px">
+      <a class="btn" href="/play">Play today's round</a>
+      <a class="btn btn-ghost" href="/archive">Browse the archive</a>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>CougarGeoSports — a BYU fan project. Not affiliated with Brigham Young University.</span>
+    <div class="footer-links">
+      <a href="/how-it-works">How it works</a>
+      <a href="/archive">Archive</a>
+      <a href="/stats">Stats</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/cg.js?v=27"></script>
+<script src="/js/how.js?v=27"></script>
+</body>
+</html>

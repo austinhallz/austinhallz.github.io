@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stats — CougarGeoSports</title>
+<meta name="theme-color" content="#050b14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css?v=27">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="/">
+      <span class="logo-mark">CG</span>
+      <span class="logo-text"><span class="logo-word">Cougar<span>Geo</span></span><em class="logo-sub">Sports</em></span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link hide-sm" data-nav="/" href="/">Home</a>
+      <a class="nav-link hide-sm" data-nav="/results" href="/results">Results</a>
+      <a class="nav-link" data-nav="/stats" href="/stats">Stats</a>
+      <a class="nav-link hide-sm" data-nav="/archive" href="/archive">Archive</a>
+      <a class="nav-link hide-sm" data-nav="/how-it-works" href="/how-it-works">How it works</a>
+      <a class="nav-cta" href="/play">Play</a>
+    </div>
+  </div>
+</nav>
+
+<main class="site-main">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Your game</span>
+        <h2 style="font-size:clamp(38px,6vw,62px);margin-top:10px">The numbers</h2>
+      </div>
+      <span class="chip plain" id="header-note">Saved on this device</span>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="k">Current streak</div>
+        <div class="v" id="s-streak">0</div>
+        <div class="sub" id="s-streak-sub">days in a row</div>
+      </div>
+      <div class="stat-card">
+        <div class="k">Rounds played</div>
+        <div class="v" id="s-played">0</div>
+        <div class="sub">completed rounds</div>
+      </div>
+      <div class="stat-card">
+        <div class="k">Best round</div>
+        <div class="v" id="s-best">—</div>
+        <div class="sub">out of 1,000</div>
+      </div>
+      <div class="stat-card">
+        <div class="k">Average</div>
+        <div class="v" id="s-avg">—</div>
+        <div class="sub">points per round</div>
+      </div>
+    </div>
+
+    <div class="card chart-wrap">
+      <div class="section-head" style="margin-bottom:16px">
+        <div>
+          <h3 style="font-size:20px">Last 14 days</h3>
+          <p style="font-size:13px;margin-top:4px">Bar height is your daily score out of 1,000.</p>
+        </div>
+        <div class="row" style="font-size:11px;color:var(--dim)">
+          <span>🟩 900+</span><span>🟨 500–899</span><span>🟥 under 500</span>
+        </div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <div class="row" style="justify-content:space-between;margin-top:12px;font-size:11px;color:var(--dimmer)">
+        <span id="range-start">—</span><span id="range-end">—</span>
+      </div>
+    </div>
+
+    <div class="card chart-wrap" style="margin-top:16px">
+      <h3 style="font-size:20px">Tap quality</h3>
+      <p style="font-size:13px;color:var(--dim);margin:6px 0 16px">
+        Every question is worth 100 points before the multiplier. Here's how your taps have landed.
+      </p>
+      <div class="stat-grid" style="margin-bottom:0;grid-template-columns:repeat(4,1fr)">
+        <div class="stat-card" style="box-shadow:none">
+          <div class="k">Bullseyes</div>
+          <div class="v tier-great" id="s-perfect">0</div>
+          <div class="sub">90+ points</div>
+        </div>
+        <div class="stat-card" style="box-shadow:none">
+          <div class="k">Close</div>
+          <div class="v tier-good" id="s-good">0</div>
+          <div class="sub">50–89 points</div>
+        </div>
+        <div class="stat-card" style="box-shadow:none">
+          <div class="k">Way off</div>
+          <div class="v tier-poor" id="s-poor">0</div>
+          <div class="sub">under 50</div>
+        </div>
+        <div class="stat-card" style="box-shadow:none">
+          <div class="k">Avg. miss</div>
+          <div class="v" id="s-miss">—</div>
+          <div class="sub">miles per tap</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:44px">
+      <div>
+        <h3 style="font-size:26px">Recent rounds</h3>
+      </div>
+      <a class="btn btn-sm btn-ghost" href="/archive">All rounds</a>
+    </div>
+    <div class="archive-list" id="recent"></div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>CougarGeoSports — a BYU fan project. Not affiliated with Brigham Young University.</span>
+    <div class="footer-links">
+      <a href="/how-it-works">How it works</a>
+      <a href="/archive">Archive</a>
+      <a href="/stats">Stats</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/cg.js?v=27"></script>
+<script src="/js/stats.js?v=27"></script>
+</body>
+</html>

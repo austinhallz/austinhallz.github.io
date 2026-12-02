@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Play — CougarGeoSports</title>
+<meta name="theme-color" content="#050b14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=27">
+<link rel="stylesheet" href="/css/app.css?v=27">
+</head>
+<body class="play-body">
+
+<header class="play-head">
+  <div class="play-head-inner">
+    <a class="logo" href="/" style="gap:8px">
+      <span class="logo-mark" style="width:26px;height:26px;font-size:16px">CG</span>
+      <span class="logo-text" style="font-size:19px">Cougar<span>Geo</span></span>
+    </a>
+    <span class="chip plain" id="round-label">Today</span>
+    <div class="qdots" id="qdots" aria-label="Question progress"></div>
+    <div class="play-score">
+      <span class="lbl">Score</span>
+      <span class="val" id="score">000</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="play-stage">
+    <aside class="clue-col">
+      <div class="clue-body">
+      <div class="clue-num">
+        <span id="qnum">Question 1 of 5</span>
+        <span class="chip plain" id="qcat">Football</span>
+        <span class="chip gold hidden" id="qmult">×2</span>
+      </div>
+      <div class="clue-text" id="clue">Loading today's round…</div>
+
+      <div class="reveal hidden" id="reveal">
+        <div class="eyebrow">The answer</div>
+        <div class="reveal-place" id="reveal-place">—</div>
+        <div class="reveal-stats">
+          <div class="mini-stat">
+            <div class="k">Distance</div>
+            <div class="v" id="reveal-dist">—</div>
+          </div>
+          <div class="mini-stat">
+            <div class="k">Points</div>
+            <div class="v" id="reveal-points">—</div>
+          </div>
+          <div class="mini-stat">
+            <div class="k">Possible</div>
+            <div class="v" id="reveal-max">—</div>
+          </div>
+        </div>
+        <p class="reveal-story" id="reveal-story"></p>
+        <div class="reveal-src" id="reveal-src"></div>
+      </div>
+
+      <div class="clue-hint" id="hint">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l2.5 2.5"></path>
+        </svg>
+        <span>Zoom in before you commit — 500 miles off costs half the points.</span>
+      </div>
+      </div>
+
+      <div class="so-far hidden" id="so-far"></div>
+
+      <div class="clue-actions">
+        <button class="btn btn-ghost hidden" id="undo">Clear</button>
+        <button class="btn" id="lock" disabled>Pick a spot on the map</button>
+        <button class="btn hidden" id="next">Next question</button>
+      </div>
+    </aside>
+
+    <div class="map-col">
+      <div id="map"></div>
+      <div class="map-overlay">
+        <div class="map-hint" id="maphint">Where did it happen? <b>Tap anywhere on the map.</b></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="/vendor/leaflet/leaflet.js?v=27"></script>
+<script src="/js/cg.js?v=27"></script>
+<script src="/js/play.js?v=27"></script>
+</body>
+</html>
