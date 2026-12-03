@@ -278,6 +278,46 @@
     return base;
   };
 
+  /* Country + state boundary lines, drawn from vendored Natural Earth 50m data.
+     Two strokes per boundary (dark casing under a light line) so it reads over
+     both bright desert and dark ocean. */
+  CG.addBorders = function (map) {
+    if (map._borders) return map._borders;
+
+    const style = (color, weight, opacity) => ({
+      color: color, weight: weight, opacity: opacity, fill: false, interactive: false
+    });
+
+    map._borders = Promise.all([
+      fetch('/vendor/borders/countries.geojson').then((r) => r.json()),
+      fetch('/vendor/borders/states.geojson').then((r) => r.json())
+    ])
+      .then(function (res) {
+        const countries = res[0];
+        const states = res[1];
+
+        L.geoJSON(countries, {
+          style: style('rgba(6, 14, 24, 0.55)', 3.4, 1),
+          interactive: false
+        }).addTo(map);
+        L.geoJSON(countries, {
+          style: style('rgba(255, 255, 255, 0.62)', 1.2, 1),
+          interactive: false
+        }).addTo(map);
+        L.geoJSON(states, {
+          style: style('rgba(255, 255, 255, 0.34)', 0.8, 1),
+          interactive: false
+        }).addTo(map);
+
+        return true;
+      })
+      .catch(function () {
+        return false; // borders are a nicety; never break the map for them
+      });
+
+    return map._borders;
+  };
+
   CG.animateCount = function (el, to, duration) {
     const start = performance.now();
     const from = 0;

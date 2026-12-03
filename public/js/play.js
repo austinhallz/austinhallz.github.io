@@ -86,6 +86,7 @@
 
     L.control.zoom({ position: 'topleft' }).addTo(map);
     CG.addBaseLayer(map);
+    CG.addBorders(map);
 
     map.on('click', function (e) {
       if (locked) return;

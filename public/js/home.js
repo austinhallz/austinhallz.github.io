@@ -24,6 +24,7 @@
     }).setView([34, -52], 2);
 
     CG.addBaseLayer(map);
+    CG.addBorders(map);
 
     const icon = L.divIcon({
       className: '',
