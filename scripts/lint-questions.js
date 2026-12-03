@@ -12,7 +12,10 @@ const TEAM_EXCEPTIONS = new Set([
   'q-wisconsin-18',   // "Wisconsin" is the opponent
   'q-detmer-born',    // "Texas State" is the school
   'q-hawaii-bowl-19', // "Hawaii" is the opponent
-  'q-hawaii-01'       // "Hawaii" is the opponent
+  'q-hawaii-01',      // "Hawaii" is the opponent
+  'q-nebraska-15',    // "Nebraska" is the opponent
+  'q-tennessee-19',   // "Tennessee" is the opponent
+  'q-arkansas-23'     // "Arkansas" is the opponent
 ]);
 
 /* venue/bowl names that encode their host city */

@@ -888,7 +888,166 @@ const QUESTIONS = [
     story: 'BYU was 12\u20130 and chasing a BCS berth when Hawaii ran the Cougars out of Aloha Stadium in the regular-season finale.',
     src: 'https://en.wikipedia.org/wiki/2001_BYU_Cougars_football_team',
     srcLabel: '2001 BYU football'
+  },
+
+  // ──────────────────── 2026 expansion II: road wins, brackets, culture ────────────────────
+  {
+    id: 'q-potato-18',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: 'BYU closed its 2018 season with a 49\u201318 rout of Western Michigan in a December bowl game in this city.',
+    place: 'Boise, Idaho',
+    lat: 43.615,
+    lng: -116.2023,
+    story: "BYU finished Kalani Sitake's third season 7\u20136 with its most lopsided bowl win in years, on the blue turf at Albertsons Stadium.",
+    src: 'https://en.wikipedia.org/wiki/2018_Famous_Idaho_Potato_Bowl',
+    srcLabel: '2018 Famous Idaho Potato Bowl'
+  },
+  {
+    id: 'q-nebraska-15',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: 'In 2015 BYU opened the season with a Hail Mary as time expired to beat Nebraska 33\u201328 on the road. Which city?',
+    place: 'Lincoln, Nebraska',
+    lat: 40.8136,
+    lng: -96.7026,
+    story: "True freshman Tanner Mangum, replacing the injured Taysom Hill, found Mitch Mathews in the end zone on the final play in Mike Riley's Nebraska debut.",
+    src: 'https://byucougars.com/news/2015/09/05/mangum-to-mathews-hail-mary-stuns-nebraska',
+    srcLabel: 'BYU Athletics'
+  },
+  {
+    id: 'q-tennessee-19',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: 'In 2019 BYU won 29\u201326 in double overtime at Tennessee. Which city?',
+    place: 'Knoxville, Tennessee',
+    lat: 35.9606,
+    lng: -83.9207,
+    story: 'The Cougars erased a 10-point fourth-quarter deficit and won it in the second overtime in front of 92,000 people at Neyland Stadium.',
+    src: 'https://en.wikipedia.org/wiki/2019_BYU_Cougars_football_team',
+    srcLabel: '2019 BYU football'
+  },
+  {
+    id: 'q-notre-dame-94',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: 'In 1994 BYU went to Notre Dame and won 21\u201314. Which city?',
+    place: 'South Bend, Indiana',
+    lat: 41.6764,
+    lng: -86.252,
+    story: 'One of the biggest road wins in program history: the Cougars beat the Irish at Notre Dame Stadium a year after losing to them in Provo.',
+    src: 'https://en.wikipedia.org/wiki/BYU_Cougars_football',
+    srcLabel: 'BYU football'
+  },
+  {
+    id: 'q-baylor-22',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: 'In 2022 BYU beat No. 9 Baylor 26\u201320 in double overtime. Which city?',
+    place: 'Waco, Texas',
+    lat: 31.5493,
+    lng: -97.1467,
+    story: "Lopini Katoa's touchdown in the second overtime lifted the Cougars past the ninth-ranked Bears at McLane Stadium.",
+    src: 'https://en.wikipedia.org/wiki/2022_BYU_Cougars_football_team',
+    srcLabel: '2022 BYU football'
+  },
+  {
+    id: 'q-arkansas-23',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: 'In 2023 BYU rallied twice to beat Arkansas 38\u201331 on the road. Which city?',
+    place: 'Fayetteville, Arkansas',
+    lat: 36.0626,
+    lng: -94.1574,
+    story: "The win moved the Cougars to 3\u20130 in their first Big 12 season, with Kedon Slovis throwing for 315 yards.",
+    src: 'https://en.wikipedia.org/wiki/2023_BYU_Cougars_football_team',
+    srcLabel: '2023 BYU football'
+  },
+  {
+    id: 'q-ncaa-08',
+    kind: 'sports',
+    cat: 'Basketball',
+    prompt: "BYU's 2008 NCAA tournament ended with a first-round loss to Texas A&M in this city that is home to Angel Stadium.",
+    place: 'Anaheim, California',
+    lat: 33.8366,
+    lng: -117.9143,
+    story: "The Cougars lost in the opening round for the second straight year, this time to the Aggies in the Honda Center.",
+    src: 'https://byucougars.com/news/2008/03/21/stellar-season-ends-in-anaheim',
+    srcLabel: 'BYU Athletics'
+  },
+  {
+    id: 'q-ncaa-21',
+    kind: 'sports',
+    cat: 'Basketball',
+    prompt: "BYU's 2021 NCAA tournament ended with a 73\u201362 loss to UCLA in this city.",
+    place: 'Indianapolis, Indiana',
+    lat: 39.7684,
+    lng: -86.1581,
+    story: 'The entire 2021 tournament was played in and around Indianapolis because of COVID-19, and the Bruins knocked out the Cougars in the first round.',
+    src: 'https://en.wikipedia.org/wiki/2021_NCAA_Division_I_men%27s_basketball_tournament',
+    srcLabel: '2021 NCAA tournament'
+  },
+  {
+    id: 'q-golf-81',
+    kind: 'sports',
+    cat: 'Other sports',
+    prompt: "BYU's first national championship in any sport came in 1981, when the golf team won the NCAA title on this university's course.",
+    place: 'Stanford, California',
+    lat: 37.4241,
+    lng: -122.1661,
+    story: 'The 1981 golf team was the first Cougar squad in any sport to win an NCAA championship, beating the field at the Stanford Golf Course.',
+    src: 'https://byucougars.com/national-championships',
+    srcLabel: 'BYU Athletics'
+  },
+  {
+    id: 'q-capital-semester',
+    kind: 'culture',
+    cat: 'Campus',
+    prompt: 'BYU students in its semester-in-the-capital program live and intern a few blocks from the Capitol. Which city?',
+    place: 'Washington, District of Columbia',
+    lat: 38.9072,
+    lng: -77.0369,
+    story: 'The Washington Seminar runs several cohorts a year, placing students in congressional offices, agencies and think tanks for a semester.',
+    src: 'https://washington.byu.edu/',
+    srcLabel: 'BYU Washington Seminar'
+  },
+  {
+    id: 'q-christensen-born',
+    kind: 'culture',
+    cat: 'Culture',
+    prompt: "Clayton Christensen, the BYU alum whose 'disruptive innovation' theory reshaped business schools, was born in this city.",
+    place: 'Salt Lake City, Utah',
+    lat: 40.7608,
+    lng: -111.891,
+    story: "Christensen, a Harvard Business School professor, wrote The Innovator's Dilemma and returned often to speak at BYU.",
+    src: 'https://en.wikipedia.org/wiki/Clayton_Christensen',
+    srcLabel: 'Clayton Christensen'
+  },
+  {
+    id: 'q-holland-born',
+    kind: 'culture',
+    cat: 'Culture',
+    prompt: "Jeffrey R. Holland, BYU's president from 1980 to 1989, was born in this city near the Arizona border, where the Virgin River cuts through the desert.",
+    place: 'St. George, Utah',
+    lat: 37.0965,
+    lng: -113.5684,
+    story: 'Holland led BYU through the 1980s before joining the Quorum of the Twelve Apostles in 1994.',
+    src: 'https://en.wikipedia.org/wiki/Jeffrey_R._Holland',
+    srcLabel: 'Jeffrey R. Holland'
+  },
+  {
+    id: 'q-aloha-92',
+    kind: 'sports',
+    cat: 'Football',
+    prompt: 'Hema Heimuli returned the opening kickoff 94 yards, but Kansas still won 23\u201320 in a 1992 bowl game in this city.',
+    place: 'Honolulu, Hawaii',
+    lat: 21.3069,
+    lng: -157.8583,
+    story: 'The Aloha Bowl was played on Christmas Day at Aloha Stadium, and the Jayhawks scored 17 straight points after Heimuli\u2019s return.',
+    src: 'https://en.wikipedia.org/wiki/1992_Aloha_Bowl',
+    srcLabel: '1992 Aloha Bowl'
   }
+
 ];
 
 
