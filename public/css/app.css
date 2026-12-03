@@ -737,9 +737,9 @@ img { max-width: 100%; display: block; }
   background: #07121f;
 }
 #map .leaflet-tile-pane, #hero-map .leaflet-tile-pane {
-  filter: brightness(1.22) contrast(1.05);
+  filter: saturate(0.92) contrast(1.04);
 }
-#map .leaflet-shadow-pane { filter: brightness(1.25); }
+#map .leaflet-container { background: #0a1a2a; }
 .leaflet-control-attribution {
   background: rgba(5, 11, 20, 0.7) !important;
   color: #61758c !important;

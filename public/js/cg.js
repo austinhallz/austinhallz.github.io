@@ -139,15 +139,35 @@
   };
 
   /* ------------------------------- api ------------------------------- */
-  CG.api = async function (path, options) {
-    const res = await fetch(path, Object.assign({ headers: { 'Content-Type': 'application/json' } }, options));
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  /* Retries matter here: a sleeping instance can drop the first request. */
+  CG.api = async function (path, options, attempt) {
+    const tries = attempt || 1;
+    let res;
+    try {
+      res = await fetch(path, Object.assign({ headers: { 'Content-Type': 'application/json' } }, options));
+    } catch (err) {
+      if (tries < 3) {
+        await sleep(700 * tries);
+        return CG.api(path, options, tries + 1);
+      }
+      throw new Error('Network hiccup \u2014 the page could not reach the server. Check your connection and try again.');
+    }
+
     let body = null;
     try {
       body = await res.json();
     } catch (e) {
       body = null;
     }
+
     if (!res.ok) {
+      // 502/503/504 usually mean the app is waking up, not that the guess was wrong.
+      if (res.status >= 500 && tries < 3) {
+        await sleep(900 * tries);
+        return CG.api(path, options, tries + 1);
+      }
       throw new Error((body && body.error) || 'Something went wrong. Try again.');
     }
     return body;
@@ -222,34 +242,39 @@
   /* ------------------------------- map ------------------------------- */
   CG.addBaseLayer = function (map) {
     const attribution =
-      'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors';
+      'Imagery &copy; <a href="https://www.esri.com/">Esri</a>, Maxar, Earthstar Geographics';
+    // Satellite imagery, no labels — the same read as GeoSports' globe.
     const base = L.tileLayer(
-      'https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-      { maxZoom: 16, maxNativeZoom: 16, attribution: attribution }
-    );
-    const labels = L.tileLayer(
-      'https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
-      { maxZoom: 16, maxNativeZoom: 16, pane: 'shadowPane', opacity: 0.9 }
+      'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 16, maxNativeZoom: 17, attribution: attribution }
     );
 
     let errors = 0;
+    let loaded = 0;
     let swapped = false;
+
+    function fallback() {
+      if (swapped) return;
+      swapped = true;
+      map.removeLayer(base);
+      map.getContainer().classList.add('map-invert');
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(map);
+    }
+
+    base.on('tileload', function () { loaded++; });
     base.on('tileerror', function () {
       errors++;
-      if (!swapped && errors > 5) {
-        swapped = true;
-        map.removeLayer(base);
-        map.removeLayer(labels);
-        map.getContainer().classList.add('map-invert');
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom: 19,
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-        }).addTo(map);
-      }
+      if (errors > 5) fallback();
     });
 
     base.addTo(map);
-    labels.addTo(map);
+
+    // Some networks silently drop tile requests instead of erroring.
+    setTimeout(function () { if (loaded < 3) fallback(); }, 7000);
+
     return base;
   };
 
