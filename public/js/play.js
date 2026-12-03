@@ -35,6 +35,7 @@
     const ring = document.createElement('div');
     ring.className = 'map-cursor';
     host.appendChild(ring);
+    host.classList.add('has-ring');
 
     let x = 0;
     let y = 0;

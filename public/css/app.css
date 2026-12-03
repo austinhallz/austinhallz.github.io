@@ -605,8 +605,9 @@ img { max-width: 100%; display: block; }
   position: absolute;
   inset: 0;
   background: #07121f;
-  cursor: none;
+  cursor: crosshair;   /* fallback if the ring script never runs */
 }
+#map.has-ring { cursor: none; }
 
 /* pointer ring — the GeoSports-style circle instead of a crosshair */
 .map-cursor {
