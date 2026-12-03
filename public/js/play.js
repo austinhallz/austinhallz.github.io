@@ -29,6 +29,49 @@
       iconAnchor: [11, 11]
     });
 
+  /* --------------------------- pointer ring --------------------------- */
+  function initRing() {
+    const host = document.getElementById('map');
+    const ring = document.createElement('div');
+    ring.className = 'map-cursor';
+    host.appendChild(ring);
+
+    let x = 0;
+    let y = 0;
+    let raf = null;
+
+    function paint() {
+      raf = null;
+      ring.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    }
+
+    host.addEventListener('mousemove', function (e) {
+      const b = host.getBoundingClientRect();
+      x = e.clientX - b.left;
+      y = e.clientY - b.top;
+      if (!ring.classList.contains('on')) ring.classList.add('on');
+      if (!raf) raf = requestAnimationFrame(paint);
+    });
+
+    host.addEventListener('mouseleave', function () {
+      ring.classList.remove('on', 'down');
+    });
+
+    host.addEventListener('mouseenter', function () { ring.classList.add('on'); });
+
+    host.addEventListener('mousedown', function (e) {
+      if (e.button !== 0) return;
+      ring.classList.add('down');
+    });
+    window.addEventListener('mouseup', function () { ring.classList.remove('down'); });
+
+    // the ring is decorative; over the zoom buttons the normal pointer wins
+    host.addEventListener('mousemove', function (e) {
+      const overControl = e.target.closest && e.target.closest('.leaflet-control');
+      ring.classList.toggle('on', !overControl);
+    });
+  }
+
   /* ------------------------------- map ------------------------------- */
   function initMap() {
     map = L.map('map', {
@@ -136,6 +179,7 @@
     }
 
     $('reveal').classList.add('hidden');
+    document.getElementById('map').classList.remove('locked');
     $('hint').classList.remove('hidden');
     $('lock').classList.remove('hidden');
     $('lock').disabled = true;
@@ -181,6 +225,7 @@
       duration: 1
     });
 
+    document.getElementById('map').classList.add('locked');
     $('reveal-place').textContent = res.answer.place;
     $('reveal-dist').textContent = res.mi.toLocaleString() + ' mi';
     $('reveal-points').textContent = res.points.toLocaleString();
@@ -309,6 +354,7 @@
   /* ------------------------------- boot ------------------------------- */
   async function boot() {
     initMap();
+    initRing();
 
     const wantsDate = CG.param('date');
     const meta = await CG.api('/api/meta');

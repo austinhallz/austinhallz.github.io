@@ -605,8 +605,51 @@ img { max-width: 100%; display: block; }
   position: absolute;
   inset: 0;
   background: #07121f;
-  cursor: crosshair;
+  cursor: none;
 }
+
+/* pointer ring — the GeoSports-style circle instead of a crosshair */
+.map-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  z-index: 650;
+  opacity: 0;
+  transition: opacity 0.12s ease, border-color 0.12s ease;
+  will-change: transform;
+}
+.map-cursor::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+}
+.map-cursor.on { opacity: 1; }
+#map.locked { cursor: default; }
+#map.locked .map-cursor { opacity: 0.28; border-style: dashed; }
+.map-cursor.down {
+  border-color: var(--blue-bright);
+}
+.map-cursor.down::after { background: var(--blue-bright); }
+
+#map .leaflet-control-container,
+#map .leaflet-control a { cursor: pointer; }
 
 .map-overlay {
   position: absolute;
