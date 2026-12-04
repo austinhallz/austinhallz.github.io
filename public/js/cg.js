@@ -292,13 +292,15 @@
 
     map._borders = Promise.all([
       fetch('/vendor/borders/countries.geojson').then((r) => r.json()),
+      fetch('/vendor/borders/country-codes.geojson').then((r) => r.json()),
       fetch('/vendor/borders/states-world.geojson').then((r) => r.json()),
       fetch('/vendor/borders/states-us.geojson').then((r) => r.json())
     ])
       .then(function (res) {
         const countries = res[0];
-        const worldStates = res[1];
-        const usStates = res[2];
+        const countryCodePoints = res[1];
+        const worldStates = res[2];
+        const usStates = res[3];
 
         const casing = L.geoJSON(countries, {
           style: style('rgba(6, 14, 24, 0.55)', 3.6, 1)
@@ -306,6 +308,65 @@
         const countryLines = L.geoJSON(countries, {
           style: style('rgba(255, 255, 255, 0.66)', 1.4, 1)
         }).addTo(map);
+
+        // Country codes sit at the Natural Earth label point. Unlike label
+        // tiles, these stay crisp and contain no city or state names.
+        const countryCodes = L.layerGroup();
+        countryCodePoints.features.forEach(function (feature) {
+          const p = feature.properties || {};
+          const point = feature.geometry && feature.geometry.coordinates;
+          if (!p.code || p.code === 'US' || !Array.isArray(point) || point.length < 2) return;
+          const icon = L.divIcon({
+            className: 'country-code-icon',
+            html: '<span>' + p.code + '</span>',
+            iconSize: [30, 22],
+            iconAnchor: [15, 11]
+          });
+          L.marker([point[1], point[0]], {
+            icon: icon,
+            interactive: false,
+            keyboard: false,
+            zIndexOffset: -500,
+            riseOnHover: false
+          }).addTo(countryCodes);
+        });
+        countryCodes.addTo(map);
+        let codeTimer = null;
+        function scheduleCodeLayout() {
+          if (codeTimer !== null) return;
+          codeTimer = window.setTimeout(function () {
+            codeTimer = null;
+            if (map.getZoom() >= 8 || !map.hasLayer(countryCodes)) return;
+            const candidates = [];
+            countryCodes.eachLayer(function (marker) {
+              const point = marker.getLatLng();
+              const el = marker.getElement();
+              if (!el) return;
+              const visible = map.getBounds().contains(point);
+              el.style.display = visible ? '' : 'none';
+              if (!visible) return;
+              const pt = map.latLngToContainerPoint(point);
+              candidates.push({ marker: marker, el: el, x: pt.x, y: pt.y, code: el.textContent.trim() });
+            });
+            candidates.sort(function (a, b) {
+              const priority = function (c) {
+                return ({ CA: 0, MX: 0, BR: 0, AR: 0, CL: 0, GB: 1, FR: 1, DE: 1, ES: 1, IT: 1, CN: 1, IN: 1, JP: 1, AU: 1 })[c] ?? 2;
+              };
+              return priority(a.code) - priority(b.code);
+            });
+            const placed = [];
+            candidates.forEach(function (c) {
+              const w = 32, h = 22;
+              const box = { l: c.x - w / 2, r: c.x + w / 2, t: c.y - h / 2, b: c.y + h / 2 };
+              const collision = placed.some(function (p) {
+                return box.l < p.r + 6 && box.r > p.l - 6 && box.t < p.b + 4 && box.b > p.t - 4;
+              });
+              c.el.style.display = collision ? 'none' : '';
+              if (!collision) placed.push(box);
+            });
+          }, 90);
+        }
+        map.on('moveend zoomend resize', scheduleCodeLayout);
         const worldStateLines = L.geoJSON(worldStates, {
           style: style('rgba(255, 255, 255, 0.32)', 0.8, 1)
         }).addTo(map);
@@ -325,6 +386,13 @@
           const worldOpacity = z >= 8 ? 0 : 0.32;
           // countries stay useful longer, but not at street level
           const countryOpacity = z >= 13 ? 0 : 0.66;
+          // Codes stay useful at regional/world zoom; hide them at street level.
+          if (z >= 8) {
+            if (map.hasLayer(countryCodes)) map.removeLayer(countryCodes);
+          } else if (!map.hasLayer(countryCodes)) {
+            countryCodes.addTo(map);
+          }
+          scheduleCodeLayout();
           // US states are 10m: keep them, and thicken slightly as you zoom in
           const usWeight = z >= 7 ? 1.9 : 1.5;
           const usOpacity = z >= 12 ? 0.6 : 0.78;
