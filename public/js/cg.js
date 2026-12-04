@@ -246,7 +246,7 @@
     // Satellite imagery, no labels — the same read as GeoSports' globe.
     const base = L.tileLayer(
       'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-      { maxZoom: 16, maxNativeZoom: 17, attribution: attribution }
+      { maxZoom: 18, maxNativeZoom: 18, attribution: attribution }
     );
 
     let errors = 0;
@@ -296,18 +296,32 @@
         const countries = res[0];
         const states = res[1];
 
-        L.geoJSON(countries, {
+        const casing = L.geoJSON(countries, {
           style: style('rgba(6, 14, 24, 0.55)', 3.4, 1),
           interactive: false
         }).addTo(map);
-        L.geoJSON(countries, {
+        const countryLines = L.geoJSON(countries, {
           style: style('rgba(255, 255, 255, 0.62)', 1.2, 1),
           interactive: false
         }).addTo(map);
-        L.geoJSON(states, {
+        const stateLines = L.geoJSON(states, {
           style: style('rgba(255, 255, 255, 0.34)', 0.8, 1),
           interactive: false
         }).addTo(map);
+
+        // 50m data is continental scale: fade it before it starts to look wrong
+        // against a zoomed-in image, but keep it while it is useful context.
+        function tune() {
+          const z = map.getZoom();
+          const stateOpacity = z >= 9 ? 0 : 0.34;
+          const countryOpacity = z >= 12 ? 0 : 0.62;
+          const casingOpacity = z >= 12 ? 0 : 1;
+          stateLines.setStyle({ opacity: stateOpacity });
+          countryLines.setStyle({ opacity: countryOpacity });
+          casing.setStyle({ opacity: casingOpacity });
+        }
+        map.on('zoomend', tune);
+        tune();
 
         return true;
       })

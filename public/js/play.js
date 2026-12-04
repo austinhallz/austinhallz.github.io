@@ -79,8 +79,9 @@
       zoomControl: false,
       worldCopyJump: true,
       minZoom: 1,
-      maxZoom: 8,
+      maxZoom: 18,
       zoomSnap: 0.5,
+      zoomDelta: 0.5,
       fadeAnimation: true
     }).setView([32, -42], 2);
 
