@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results — CougarGeoSports</title>
+<meta name="theme-color" content="#050b14">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="CougarGeoSports — my score card">
+<meta property="og:description" content="Five BYU clues, one map, 1,000 points.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css?v=47">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="/">
+      <span class="logo-mark">CG</span>
+      <span class="logo-text"><span class="logo-word">Cougar<span>Geo</span></span><em class="logo-sub">Sports</em></span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link hide-sm" data-nav="/" href="/">Home</a>
+      <a class="nav-link hide-sm" data-nav="/results/" href="/results/">Results</a>
+      <a class="nav-link" data-nav="/stats/" href="/stats/">Stats</a>
+      <a class="nav-link hide-sm" data-nav="/archive/" href="/archive/">Archive</a>
+      <a class="nav-link hide-sm" data-nav="/how-it-works/" href="/how-it-works/">How it works</a>
+      <a class="nav-cta" href="/play/">Play</a>
+    </div>
+  </div>
+</nav>
+
+<main class="site-main">
+  <div class="wrap">
+    <div class="result-hero" id="result-hero">
+      <div>
+        <span class="chip" id="result-chip">Today's results</span>
+        <div class="score-big" id="final-score">000</div>
+        <div class="score-outof">out of <span id="max-score">1,000</span> points</div>
+        <div class="grid-emoji" id="grid-emoji"></div>
+        <div class="share-box">
+          <button class="btn" id="share">Copy score card</button>
+          <a class="btn btn-ghost" href="/archive/">Play an archive round</a>
+        </div>
+      </div>
+      <div class="card" style="padding:22px">
+        <div class="eyebrow" style="margin-bottom:12px">This round</div>
+        <div class="result-rows" id="result-rows"></div>
+      </div>
+    </div>
+
+    <div class="section" style="padding-top:10px">
+      <div class="section-head">
+        <div>
+          <h2>Today's leaderboard</h2>
+          <p id="lb-sub">Everyone who has posted a score for this round.</p>
+        </div>
+        <span class="chip plain" id="lb-count">0 players</span>
+      </div>
+
+      <div class="card" style="overflow:hidden">
+        <table class="lb">
+          <thead>
+            <tr><th class="rank">#</th><th>Player</th><th style="text-align:right">Score</th></tr>
+          </thead>
+          <tbody id="lb-body">
+            <tr><td colspan="3" class="empty">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="row" style="margin-top:16px" id="name-row">
+        <input class="input" id="name" maxlength="14" placeholder="Your name" autocomplete="nickname" style="min-width:190px">
+        <button class="btn btn-sm" id="post-score">Post my score</button>
+        <span class="dim" style="font-size:12px">No account, no email — just a name.</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>CougarGeoSports — a BYU fan project. Not affiliated with Brigham Young University.</span>
+    <div class="footer-links">
+      <a href="/how-it-works/">How it works</a>
+      <a href="/archive/">Archive</a>
+      <a href="/stats/">Stats</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/cg.js?v=47"></script>
+<script src="/js/data.js?v=1"></script>
+<script src="/js/static-api.js?v=1"></script>
+<script src="/js/results.js?v=47"></script>
+</body>
+</html>
