@@ -150,11 +150,15 @@
     $('max-score').textContent = '1,000';
     CG.animateCount($('final-score'), total, 1100);
 
-    // emoji grid
-    $('grid-emoji').textContent = round.questions
+    // emoji grid — a perfect tap gets the cougar mark instead of a green square
+    $('grid-emoji').innerHTML = round.questions
       .map((q) => {
         const a = day.answers[q.id];
-        return a ? CG.emojiFor(a.tier) : '\u2B1C';
+        if (!a) return '<span class="grid-mark">\u2B1C</span>';
+        if (a.base >= 100) {
+          return '<span class="grid-mark"><img src="/img/beetdigger.svg" alt="perfect tap"></span>';
+        }
+        return '<span class="grid-mark">' + CG.emojiFor(a.tier) + '</span>';
       })
       .join('');
 
@@ -164,7 +168,7 @@
     round.questions.forEach((q, i) => {
       const a = day.answers[q.id];
       const row = document.createElement('div');
-      row.className = 'result-row';
+      row.className = 'result-row' + (a && a.base >= 100 ? ' tier-perfect-row' : '');
       row.innerHTML =
         '<span class="n">' + (i + 1) + '</span>' +
         '<span>' +

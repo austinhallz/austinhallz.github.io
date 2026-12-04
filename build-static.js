@@ -94,7 +94,7 @@ function buildPages() {
 rm(DIST);
 fs.mkdirSync(DIST, { recursive: true });
 
-for (const dir of ['css', 'js', 'vendor']) {
+for (const dir of ['css', 'js', 'vendor', 'img']) {
   copyDir(path.join(PUBLIC, dir), path.join(DIST, dir));
 }
 fs.copyFileSync(path.join(PUBLIC, 'favicon.svg'), path.join(DIST, 'favicon.svg'));

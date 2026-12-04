@@ -182,6 +182,7 @@
     }
 
     $('reveal').classList.add('hidden');
+    $('perfect-badge').classList.add('hidden');
     document.getElementById('map').classList.remove('locked');
     $('hint').classList.remove('hidden');
     $('lock').classList.remove('hidden');
@@ -230,6 +231,7 @@
 
     document.getElementById('map').classList.add('locked');
     $('reveal-place').textContent = res.answer.place;
+    $('perfect-badge').classList.toggle('hidden', res.base < 100);
     $('reveal-dist').textContent = res.mi.toLocaleString() + ' mi';
     $('reveal-points').textContent = res.points.toLocaleString();
     $('reveal-points').className = 'v ' + CG.tierClass(res.tier);

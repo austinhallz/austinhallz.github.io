@@ -179,6 +179,7 @@
   };
 
   CG.emojiFor = function (tier) {
+    if (tier === 'perfect') return '\u{1F43E}';
     if (tier === 'great') return '\u{1F7E9}';
     if (tier === 'good') return '\u{1F7E8}';
     if (tier === 'poor') return '\u{1F7E5}';
@@ -186,6 +187,7 @@
   };
 
   CG.emojiForPoints = function (p100) {
+    if (p100 >= 100) return '\u{1F43E}';
     if (p100 >= 90) return '\u{1F7E9}';
     if (p100 >= 50) return '\u{1F7E8}';
     if (p100 >= 1) return '\u{1F7E5}';

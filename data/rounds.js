@@ -129,6 +129,7 @@ function pointsFor(km) {
 }
 
 function tierFor(points100) {
+  if (points100 >= 100) return 'perfect';
   if (points100 >= 90) return 'great';
   if (points100 >= 50) return 'good';
   if (points100 >= 1) return 'poor';
