@@ -292,35 +292,48 @@
 
     map._borders = Promise.all([
       fetch('/vendor/borders/countries.geojson').then((r) => r.json()),
-      fetch('/vendor/borders/states.geojson').then((r) => r.json())
+      fetch('/vendor/borders/states-world.geojson').then((r) => r.json()),
+      fetch('/vendor/borders/states-us.geojson').then((r) => r.json())
     ])
       .then(function (res) {
         const countries = res[0];
-        const states = res[1];
+        const worldStates = res[1];
+        const usStates = res[2];
 
         const casing = L.geoJSON(countries, {
-          style: style('rgba(6, 14, 24, 0.55)', 3.4, 1),
-          interactive: false
+          style: style('rgba(6, 14, 24, 0.55)', 3.6, 1)
         }).addTo(map);
         const countryLines = L.geoJSON(countries, {
-          style: style('rgba(255, 255, 255, 0.62)', 1.2, 1),
-          interactive: false
+          style: style('rgba(255, 255, 255, 0.66)', 1.4, 1)
         }).addTo(map);
-        const stateLines = L.geoJSON(states, {
-          style: style('rgba(255, 255, 255, 0.34)', 0.8, 1),
-          interactive: false
+        const worldStateLines = L.geoJSON(worldStates, {
+          style: style('rgba(255, 255, 255, 0.32)', 0.8, 1)
         }).addTo(map);
 
-        // 50m data is continental scale: fade it before it starts to look wrong
-        // against a zoomed-in image, but keep it while it is useful context.
+        // US states carry their own 10m data so they stay accurate — and visible —
+        // all the way down to street zoom.
+        const usStateCasing = L.geoJSON(usStates, {
+          style: style('rgba(6, 14, 24, 0.45)', 3.0, 0.85)
+        }).addTo(map);
+        const usStateLines = L.geoJSON(usStates, {
+          style: style('rgba(255, 255, 255, 0.72)', 1.5, 1)
+        }).addTo(map);
+
         function tune() {
           const z = map.getZoom();
-          const stateOpacity = z >= 9 ? 0 : 0.34;
-          const countryOpacity = z >= 12 ? 0 : 0.62;
-          const casingOpacity = z >= 12 ? 0 : 1;
-          stateLines.setStyle({ opacity: stateOpacity });
+          // 50m world data is continental scale; it goes soft before it goes wrong.
+          const worldOpacity = z >= 8 ? 0 : 0.32;
+          // countries stay useful longer, but not at street level
+          const countryOpacity = z >= 13 ? 0 : 0.66;
+          // US states are 10m: keep them, and thicken slightly as you zoom in
+          const usWeight = z >= 7 ? 1.9 : 1.5;
+          const usOpacity = z >= 12 ? 0.6 : 0.78;
+
+          worldStateLines.setStyle({ opacity: worldOpacity });
           countryLines.setStyle({ opacity: countryOpacity });
-          casing.setStyle({ opacity: casingOpacity });
+          casing.setStyle({ opacity: z >= 13 ? 0 : 1 });
+          usStateLines.setStyle({ weight: usWeight, opacity: usOpacity });
+          usStateCasing.setStyle({ opacity: z >= 13 ? 0 : 0.85 });
         }
         map.on('zoomend', tune);
         tune();
@@ -328,7 +341,7 @@
         return true;
       })
       .catch(function () {
-        return false; // borders are a nicety; never break the map for them
+        return false;
       });
 
     return map._borders;

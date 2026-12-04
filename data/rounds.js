@@ -128,8 +128,10 @@ function pointsFor(km) {
   return Math.max(0, Math.min(100, Math.round(raw)));
 }
 
+const PERFECT_MIN = 99; // within roughly 7 km of the pin
+
 function tierFor(points100) {
-  if (points100 >= 100) return 'perfect';
+  if (points100 >= PERFECT_MIN) return 'perfect';
   if (points100 >= 90) return 'great';
   if (points100 >= 50) return 'good';
   if (points100 >= 1) return 'poor';
@@ -137,6 +139,7 @@ function tierFor(points100) {
 }
 
 module.exports = {
+  PERFECT_MIN,
   QUESTIONS,
   MULTIPLIERS,
   TZ,

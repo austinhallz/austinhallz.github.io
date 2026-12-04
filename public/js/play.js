@@ -231,7 +231,13 @@
 
     document.getElementById('map').classList.add('locked');
     $('reveal-place').textContent = res.answer.place;
-    $('perfect-badge').classList.toggle('hidden', res.base < 100);
+    const isPerfect = res.tier === 'perfect' || res.base >= 99;
+    $('perfect-badge').classList.toggle('hidden', !isPerfect);
+    if (isPerfect) {
+      $('perfect-badge').innerHTML =
+        '<img src="/img/beetdigger.svg" alt=""> Perfect \u2014 ' +
+        (res.mi <= 1 ? 'right on the pin' : res.mi + ' miles off');
+    }
     $('reveal-dist').textContent = res.mi.toLocaleString() + ' mi';
     $('reveal-points').textContent = res.points.toLocaleString();
     $('reveal-points').className = 'v ' + CG.tierClass(res.tier);
@@ -253,7 +259,12 @@
     $('undo').classList.add('hidden');
     $('maphint').innerHTML =
       '<b>' + res.mi.toLocaleString() + ' miles</b> off &middot; ' +
-      res.points + ' of ' + res.max + ' points';
+      res.points + ' of ' + res.max + ' points' +
+      (isPerfect || res.base < 90
+        ? ''
+        : ' &middot; <span class="cougar-hint">' +
+          (res.base === 98 ? 'one pixel' : 'a little') +
+          ' shy of the cougar</span>');
 
     const next = $('next');
     next.classList.remove('hidden');
