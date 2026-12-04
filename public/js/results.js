@@ -156,7 +156,7 @@
         const a = day.answers[q.id];
         if (!a) return '<span class="grid-mark">\u2B1C</span>';
         if (a.tier === 'perfect' || a.km <= 16.1) {
-          return '<span class="grid-mark"><img src="/img/beetdigger.svg" alt="perfect tap"></span>';
+          return '<span class="grid-mark"><img src="/img/beetdigger.png" alt="perfect tap"></span>';
         }
         return '<span class="grid-mark">' + CG.emojiFor(a.tier) + '</span>';
       })

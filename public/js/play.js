@@ -235,7 +235,7 @@
     $('perfect-badge').classList.toggle('hidden', !isPerfect);
     if (isPerfect) {
       $('perfect-badge').innerHTML =
-        '<img src="/img/beetdigger.svg" alt=""> Perfect \u2014 ' +
+        '<img src="/img/beetdigger.png" alt=""> Perfect \u2014 ' +
         (res.mi <= 1 ? 'right on the pin' : res.mi + ' miles off');
     }
     $('reveal-dist').textContent = res.mi.toLocaleString() + ' mi';
