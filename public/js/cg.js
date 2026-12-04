@@ -347,6 +347,8 @@
     return map._borders;
   };
 
+  CG.PERFECT_KM = 10 * 1.609344;
+
   CG.animateCount = function (el, to, duration) {
     const start = performance.now();
     const from = 0;

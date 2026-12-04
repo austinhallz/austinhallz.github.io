@@ -155,7 +155,7 @@
       .map((q) => {
         const a = day.answers[q.id];
         if (!a) return '<span class="grid-mark">\u2B1C</span>';
-        if (a.tier === 'perfect' || a.base >= 99) {
+        if (a.tier === 'perfect' || a.km <= 16.1) {
           return '<span class="grid-mark"><img src="/img/beetdigger.svg" alt="perfect tap"></span>';
         }
         return '<span class="grid-mark">' + CG.emojiFor(a.tier) + '</span>';
@@ -168,7 +168,7 @@
     round.questions.forEach((q, i) => {
       const a = day.answers[q.id];
       const row = document.createElement('div');
-      row.className = 'result-row' + (a && (a.tier === 'perfect' || a.base >= 99) ? ' tier-perfect-row' : '');
+      row.className = 'result-row' + (a && (a.tier === 'perfect' || a.km <= 16.1) ? ' tier-perfect-row' : '');
       row.innerHTML =
         '<span class="n">' + (i + 1) + '</span>' +
         '<span>' +

@@ -128,10 +128,13 @@ function pointsFor(km) {
   return Math.max(0, Math.min(100, Math.round(raw)));
 }
 
-const PERFECT_MIN = 99; // within roughly 7 km of the pin
+const PERFECT_MILES = 10;
+const PERFECT_KM = PERFECT_MILES * 1.609344;
 
-function tierFor(points100) {
-  if (points100 >= PERFECT_MIN) return 'perfect';
+function tierFor(points100, km) {
+  // the cougar is a distance award, not a points award: land within 10 miles
+  if (Number.isFinite(km) && km <= PERFECT_KM) return 'perfect';
+  if (points100 >= 100) return 'perfect';
   if (points100 >= 90) return 'great';
   if (points100 >= 50) return 'good';
   if (points100 >= 1) return 'poor';
@@ -139,7 +142,8 @@ function tierFor(points100) {
 }
 
 module.exports = {
-  PERFECT_MIN,
+  PERFECT_MILES,
+  PERFECT_KM,
   QUESTIONS,
   MULTIPLIERS,
   TZ,

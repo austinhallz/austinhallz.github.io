@@ -95,7 +95,7 @@
             mult: q.mult,
             points: base * q.mult,
             max: 100 * q.mult,
-            tier: D.tierFor(base),
+            tier: D.tierFor(base, km),
             answer: { place: q.place, lat: q.lat, lng: q.lng },
             story: q.story,
             src: q.src,

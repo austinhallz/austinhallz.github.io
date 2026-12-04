@@ -159,7 +159,7 @@ const server = http.createServer(async (req, res) => {
         mult: q.mult,
         points: base * q.mult,
         max: 100 * q.mult,
-        tier: R.tierFor(base),
+        tier: R.tierFor(base, km),
         answer: { place: q.place, lat: q.lat, lng: q.lng },
         story: q.story,
         src: q.src,

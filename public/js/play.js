@@ -231,7 +231,7 @@
 
     document.getElementById('map').classList.add('locked');
     $('reveal-place').textContent = res.answer.place;
-    const isPerfect = res.tier === 'perfect' || res.base >= 99;
+    const isPerfect = res.tier === 'perfect' || res.km <= CG.PERFECT_KM;
     $('perfect-badge').classList.toggle('hidden', !isPerfect);
     if (isPerfect) {
       $('perfect-badge').innerHTML =
@@ -260,11 +260,10 @@
     $('maphint').innerHTML =
       '<b>' + res.mi.toLocaleString() + ' miles</b> off &middot; ' +
       res.points + ' of ' + res.max + ' points' +
-      (isPerfect || res.base < 90
+      (isPerfect || res.mi > 25
         ? ''
         : ' &middot; <span class="cougar-hint">' +
-          (res.base === 98 ? 'one pixel' : 'a little') +
-          ' shy of the cougar</span>');
+          (res.mi - 10) + ' miles shy of the cougar</span>');
 
     const next = $('next');
     next.classList.remove('hidden');
