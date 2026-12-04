@@ -1210,7 +1210,7 @@ img { max-width: 100%; display: block; }
 
 /* perfect-tap marks (share grid + result rows) */
 .grid-mark { display: inline-flex; align-items: center; justify-content: center; }
-.grid-mark img { width: 34px; height: 34px; display: block; filter: drop-shadow(0 0 10px rgba(46,125,255,.5)); }
+.grid-mark img { width: 34px; height: 34px; display: block; filter: drop-shadow(0 0 7px rgba(46,125,255,.35)); }
 .tier-perfect-row { background: rgba(46, 125, 255, 0.10); border-color: rgba(99, 171, 255, 0.35); }
 
 .perfect-badge {
@@ -1228,4 +1228,4 @@ img { max-width: 100%; display: block; }
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
-.perfect-badge img { width: 26px; height: 26px; }
+.perfect-badge img { width: 30px; height: 30px; }
